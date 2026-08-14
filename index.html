@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VortexPulse — Next-Gen Social Automation OS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif}
+.font-mono-code{font-family:'JetBrains Mono',monospace}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:#020617}::-webkit-scrollbar-thumb{background:#1e293b;border-radius:4px}
+.glass-vortex{background:rgba(15,23,42,.65);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+.vortex-gradient-text{background:linear-gradient(135deg,#a855f7 0%,#6366f1 50%,#3b82f6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pulse-glow{box-shadow:0 0 25px -5px rgba(124,58,237,.35)}
+</style>
+</head>
+<body class="h-full flex overflow-hidden antialiased bg-slate-950 text-slate-200">
+<aside class="w-20 lg:w-72 bg-slate-900/80 border-r border-slate-800 flex flex-col justify-between shrink-0 z-20 backdrop-blur-md">
+<div>
+<div class="h-20 flex items-center px-5 border-b border-slate-800/80 gap-3.5">
+<div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-blue-500 flex items-center justify-center font-black text-2xl text-white shadow-xl shadow-purple-600/30 shrink-0"><i class="fa-solid fa-atom"></i></div>
+<div class="hidden lg:block"><h1 class="font-extrabold text-xl tracking-tight text-white leading-tight">Vortex<span class="vortex-gradient-text">Pulse</span></h1><span class="text-[10px] text-purple-400 font-bold tracking-widest uppercase">Social OS • Enterprise</span></div>
+</div>
+<nav class="p-4 space-y-1.5">
+<button onclick="switchTab('queue')" id="nav-queue" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-purple-300 bg-purple-600/15 border border-purple-500/30"><i class="fa-solid fa-layer-group text-lg w-6 text-center"></i><span class="hidden lg:inline">Smart Queue</span></button>
+<button onclick="switchTab('analytics')" id="nav-analytics" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"><i class="fa-solid fa-chart-line text-lg w-6 text-center"></i><span class="hidden lg:inline">AI Analytics & Virality</span></button>
+<button onclick="switchTab('hashtags')" id="nav-hashtags" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"><i class="fa-solid fa-hashtag text-lg w-6 text-center"></i><span class="hidden lg:inline">Hashtag Rotator</span></button>
+<button onclick="switchTab('ideas')" id="nav-ideas" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"><i class="fa-solid fa-wand-magic-sparkles text-lg w-6 text-center"></i><span class="hidden lg:inline">Viral Content Lab</span></button>
+<button onclick="switchTab('channels')" id="nav-channels" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"><i class="fa-solid fa-share-nodes text-lg w-6 text-center"></i><span class="hidden lg:inline">Accounts & APIs</span></button>
+</nav>
+</div>
+<div class="p-4 border-t border-slate-800/80 hidden lg:block">
+<div class="flex justify-between items-center mb-3"><span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Connected Accounts</span><button onclick="switchTab('channels')" class="text-xs text-purple-400 hover:underline"><i class="fa-solid fa-plus"></i> Add</button></div>
+<div class="space-y-2" id="sidebar-accounts-list"></div>
+</div>
+<div class="p-4 border-t border-slate-800/80 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" class="w-10 h-10 rounded-xl object-cover border border-purple-500/40" alt="Avatar"><span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span></div>
+<div class="hidden lg:block overflow-hidden"><p class="text-xs font-bold text-slate-100 truncate">King Ninja55</p><span class="text-[10px] bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded-full border border-purple-500/30 font-medium">Creator Pro</span></div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-950">
+<header class="h-20 border-b border-slate-800/80 px-8 flex items-center justify-between bg-slate-900/40 backdrop-blur-md shrink-0">
+<div><h2 id="page-heading" class="text-xl font-black text-white tracking-tight">Smart Publishing Queue</h2><p class="text-xs text-slate-400">Automated scheduling engine with algorithm protection</p></div>
+<button onclick="openComposer()" class="pulse-glow flex items-center gap-2.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-xs font-bold px-5 py-3 rounded-xl transition shadow-lg shadow-purple-600/20"><i class="fa-solid fa-plus text-sm"></i><span>Create & Schedule Post</span></button>
+</header>
+<div class="flex-1 overflow-y-auto p-6 lg:p-8" id="viewport">
+<div id="tab-queue" class="space-y-6">
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 glass-vortex p-3.5 rounded-2xl">
+<div class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto" id="filter-channel-pills"></div>
+<div class="flex items-center gap-2 self-end lg:self-auto bg-slate-900 p-1 rounded-xl border border-slate-800">
+<button onclick="toggleViewMode('list')" id="btn-mode-list" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-purple-600 text-white shadow"><i class="fa-solid fa-list-ul mr-1.5"></i> Queue List</button>
+<button onclick="toggleViewMode('calendar')" id="btn-mode-calendar" class="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-slate-200"><i class="fa-solid fa-calendar-days mr-1.5"></i> Calendar View</button>
+</div>
+</div>
+<div id="mode-list-view" class="space-y-4">
+<div class="flex items-center justify-between text-xs text-slate-400 px-1"><span>Active Queue: <strong id="queue-item-count" class="text-purple-400">0</strong> scheduled posts</span><span class="font-mono-code text-[11px] text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20"><i class="fa-solid fa-shield-halved mr-1"></i> Algorithm Safety Shield: Active</span></div>
+<div class="space-y-3" id="queue-cards-container"></div>
+</div>
+<div id="mode-calendar-view" class="hidden glass-vortex p-6 rounded-2xl">
+<div class="flex justify-between items-center mb-6"><h3 class="font-bold text-slate-200 text-sm">August 2026 Schedule</h3><span class="text-xs text-slate-400">Auto-Spaced Timings</span></div>
+<div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-purple-400 uppercase tracking-wider pb-3 border-b border-slate-800"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+<div class="grid grid-cols-7 gap-2 h-[28rem] text-xs pt-2" id="calendar-grid"></div>
+</div>
+</div>
+<div id="tab-analytics" class="hidden space-y-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="glass-vortex p-5 rounded-2xl"><div class="flex justify-between items-center text-xs font-bold text-slate-400 uppercase"><span>Total Audience Reach</span><i class="fa-solid fa-bullseye text-purple-400"></i></div><div class="mt-3 flex items-baseline gap-2"><span class="text-3xl font-black text-white">84,920</span><span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-arrow-up"></i> +28.4%</span></div><p class="text-[11px] text-slate-500 mt-1">Across 4 connected networks</p></div>
+<div class="glass-vortex p-5 rounded-2xl"><div class="flex justify-between items-center text-xs font-bold text-slate-400 uppercase"><span>Avg Virality Score</span><i class="fa-solid fa-fire-flame-curved text-amber-400"></i></div><div class="mt-3 flex items-baseline gap-2"><span class="text-3xl font-black text-amber-400">8.9 / 10</span><span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check"></i> Optimized</span></div><p class="text-[11px] text-slate-500 mt-1">High retention likelihood</p></div>
+<div class="glass-vortex p-5 rounded-2xl"><div class="flex justify-between items-center text-xs font-bold text-slate-400 uppercase"><span>Link & Profile Clicks</span><i class="fa-solid fa-arrow-trend-up text-blue-400"></i></div><div class="mt-3 flex items-baseline gap-2"><span class="text-3xl font-black text-white">4,810</span><span class="text-xs font-bold text-emerald-400">+18.2%</span></div><p class="text-[11px] text-slate-500 mt-1">Shorts feed bio conversions</p></div>
+<div class="glass-vortex p-5 rounded-2xl"><div class="flex justify-between items-center text-xs font-bold text-slate-400 uppercase"><span>Spam Protection</span><i class="fa-solid fa-shield-virus text-emerald-400"></i></div><div class="mt-3 flex items-baseline gap-2"><span class="text-3xl font-black text-emerald-400">100%</span><span class="text-xs font-bold text-slate-400">Safe</span></div><p class="text-[11px] text-slate-500 mt-1">0 shadowban flags detected</p></div>
+</div>
+<div class="glass-vortex p-6 rounded-2xl">
+<div class="flex justify-between items-center mb-4"><div><h3 class="font-bold text-white text-base">Growth & Engagement Velocity</h3><p class="text-xs text-slate-400">Daily performance metrics across YouTube Shorts & Social Networks</p></div></div>
+<div class="h-72 w-full"><canvas id="viralityChart"></canvas></div>
+</div>
+</div>
+<div id="tab-hashtags" class="hidden space-y-6">
+<div class="flex justify-between items-center"><div><h3 class="text-lg font-black text-white">Hashtag Preset Rotator</h3><p class="text-xs text-slate-400">Rotate non-spammy hashtag groups automatically to keep your accounts safe.</p></div></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="hashtag-groups-grid"></div>
+                                                                                                                                                                                                                                                           </div>
+                                                                                                                                                                                                                                                           <div id="tab-ideas" class="hidden space-y-6">
+<div class="flex justify-between items-center"><div><h3 class="text-lg font-black text-white">AI Content Lab</h3><p class="text-xs text-slate-400">Generate viral gaming hooks, short-form titles, and high-retention descriptions.</p></div></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="viral-ideas-grid"></div>
+</div>
+<div id="tab-channels" class="hidden space-y-6">
+<div><h3 class="text-lg font-black text-white">Connected Platforms</h3><p class="text-xs text-slate-400">Configure channel APIs, auto-spacing intervals, and daily upload limits.</p></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="channels-full-grid"></div>
+</div>
+</div>
+</main>
+<div id="composer-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+<div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/90">
+<h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-paper-plane text-purple-400"></i> Create & Schedule Post</h3>
+<button onclick="closeComposer()" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+</div>
+<div class="p-6 overflow-y-auto space-y-5 flex-1">
+<div><label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Publishing To</label><div class="flex flex-wrap gap-2" id="composer-channel-chips"></div></div>
+<div>
+<div class="flex justify-between items-center mb-1.5"><label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Caption / Title</label><span id="virality-score-badge" class="text-[11px] font-mono-code font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20">🔥 Virality Score: 8.5/10</span></div>
+<textarea id="composer-input" rows="4" placeholder="Write a catchy hook or caption..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-slate-100 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition resize-none"></textarea>
+<div class="flex justify-between items-center mt-1.5 px-1"><span class="text-[11px] text-slate-500 font-mono-code" id="char-count">0 / 280 chars</span><button onclick="insertRotatedHashtags()" class="text-xs text-purple-400 hover:text-purple-300 font-bold flex items-center gap-1"><i class="fa-solid fa-hashtag text-amber-400"></i> Auto Hashtag Set</button></div>
+</div>
+<div class="bg-slate-950 p-4 rounded-xl border border-purple-500/30 space-y-3">
+<span class="text-xs font-bold text-purple-300 flex items-center gap-2"><i class="fa-solid fa-brain text-purple-400"></i> AI Virality Optimizer</span>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+<button onclick="runAIOptimizer('rehook')" class="p-2 bg-slate-900 hover:bg-slate-800 rounded-lg border border-slate-800 text-slate-300 text-left">⚡ Make Catchy Hook</button>
+<button onclick="runAIOptimizer('shorts')" class="p-2 bg-slate-900 hover:bg-slate-800 rounded-lg border border-slate-800 text-slate-300 text-left">🎯 Shorts Title Format</button>
+<button onclick="runAIOptimizer('art')" class="p-2 bg-slate-900 hover:bg-slate-800 rounded-lg border border-slate-800 text-slate-300 text-left">🎨 Generate AI Thumbnail</button>
+</div>
+<div id="ai-status" class="hidden text-xs text-purple-400 text-center py-1"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Optimizing text...</div>
+</div>
+<div id="composer-media-box" class="hidden relative rounded-xl overflow-hidden border border-slate-800 max-h-48">
+<img id="composer-media-img" src="" class="w-full h-full object-cover" alt="Media preview">
+<button onclick="clearMedia()" class="absolute top-2 right-2 bg-slate-950/80 text-white rounded-full p-1.5 hover:bg-red-600 transition"><i class="fa-solid fa-xmark w-4 h-4 flex items-center justify-center"></i></button>
+</div>
+<div class="flex items-center gap-3">
+<label class="cursor-pointer text-xs font-bold text-slate-300 hover:text-purple-400 flex items-center gap-2 border border-slate-800 rounded-xl px-4 py-2.5 bg-slate-950 transition"><i class="fa-solid fa-video text-purple-400"></i> Attach Short Video / Clip<input type="file" accept="video/*,image/*" class="hidden" onchange="handleFileUpload(event)"></label>
+</div>
+<div class="pt-3 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Scheduled Time</label><input type="datetime-local" id="composer-schedule-time" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200"></div>
+<div><label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Queue Strategy</label><select id="composer-queue-strategy" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200"><option value="auto">Auto-Space (Safest)</option><option value="exact">Exact Set Time</option></select></div>
+</div>
+</div>
+<div class="px-6 py-4 border-t border-slate-800 flex justify-between items-center bg-slate-900">
+<button onclick="closeComposer()" class="px-4 py-2 text-xs font-bold text-slate-400 hover:text-white">Cancel</button>
+<button onclick="schedulePostSubmit()" class="pulse-glow bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition">Schedule Post</button>
+</div>
+</div>
+</div>
+<script>
+const appState={activeTab:'queue',filterChannel:'all',viewMode:'list',channels:[{id:'yt1',platform:'youtube',handle:'@KingNinja55',name:'King Ninja55 Shorts',icon:'fa-brands fa-youtube',color:'text-red-500',active:true,followers:'18.5K'},{id:'tw1',platform:'twitter',handle:'@KingNinja55_x',name:'King Ninja55 Official',icon:'fa-brands fa-twitter',color:'text-sky-400',active:true,followers:'4.2K'},{id:'ig1',platform:'instagram',handle:'@kingninja55_reels',name:'King Ninja Reels',icon:'fa-brands fa-instagram',color:'text-pink-500',active:true,followers:'9.1K'}],selectedChannelsForComposer:['yt1'],attachedMediaUrl:null,hashtagSets:[{id:'hs1',title:'Gaming Headshots (Group A)',tags:['#shorts','#gaming','#headshot','#youtubeshorts','#kingninja55']},{id:'hs2',title:'Gaming Clutch (Group B)',tags:['#shorts','#one-tap','#gamingclips','#kingninja55','#bgmi']},{id:'hs3',title:'Trending Gaming (Group C)',tags:['#shorts','#freefire','#satisfying','#viralshorts','#kingninja55']}],currentHashtagIndex:0,posts:[{id:'p1',channelId:'yt1',text:'Insane One-Tap Headshot! 🎯 Can you hit this shot? #shorts #gaming #headshot #kingninja55',media:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80',scheduledFor:'2026-08-15T18:00',viralityScore:'9.2'},{id:'p2',channelId:'yt1',text:'Only 1% Gamers Can Hit This Shot 😱 #shorts #one-tap #kingninja55',media:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop&q=80',scheduledFor:'2026-08-16T18:00',viralityScore:'8.8'}]};
+window.onload=function(){renderSidebarAccounts();renderFilterPills();renderQueueCards();renderHashtagPresets();renderViralIdeas();renderFullChannels();renderViralityChart();setupTextareaListeners()};
+function switchTab(t){appState.activeTab=t;['queue','analytics','hashtags','ideas','channels'].forEach(a=>{const e=document.getElementById(`tab-${a}`),n=document.getElementById(`nav-${a}`);a===t?(e.classList.remove('hidden'),n.className="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-purple-300 bg-purple-600/15 border border-purple-500/30"):(e.classList.add('hidden'),n.className="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-100 hover:bg-slate-800/60")});const e={queue:'Smart Publishing Queue',analytics:'AI Analytics & Virality Engine',hashtags:'Hashtag Rotation Library',ideas:'Viral Content Strategy Lab',channels:'Connected Social Networks'};document.getElementById('page-heading').innerText=e[t]}
+function renderSidebarAccounts(){document.getElementById('sidebar-accounts-list').innerHTML=appState.channels.map(e=>`<div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-800/60"><div class="flex items-center gap-2.5 overflow-hidden"><i class="${e.icon} ${e.color} text-sm"></i><span class="text-xs text-slate-300 font-semibold truncate">${e.handle}</span></div><span class="w-2 h-2 rounded-full bg-emerald-400"></span></div>`).join('')}
+function renderFilterPills(){let e=`<button onclick="filterQueue('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${appState.filterChannel==='all'?'bg-purple-600 text-white shadow':'bg-slate-950 text-slate-400 hover:text-slate-200'}">All Platforms</button>`;appState.channels.forEach(t=>{e+=`<button onclick="filterQueue('${t.id}')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${appState.filterChannel===t.id?'bg-purple-600 text-white shadow':'bg-slate-950 text-slate-400 hover:text-slate-200'}"><i class="${t.icon} ${t.color}"></i><span>${t.handle}</span></button>`});document.getElementById('filter-channel-pills').innerHTML=e}
+function filterQueue(e){appState.filterChannel=e;renderFilterPills();renderQueueCards()}
+function toggleViewMode(e){appState.viewMode=e;const t=document.getElementById('mode-list-view'),a=document.getElementById('mode-calendar-view'),n=document.getElementById('btn-mode-list'),s=document.getElementById('btn-mode-calendar');e==='list'?(t.classList.remove('hidden'),a.classList.add('hidden'),n.className="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-purple-600 text-white shadow",s.className="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-slate-200"):(t.classList.add('hidden'),a.classList.remove('hidden'),s.className="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-purple-600 text-white shadow",n.className="px-3.5 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-slate-200",renderCalendarGrid())}
+function renderQueueCards(){const e=document.getElementById('queue-cards-container'),t=appState.filterChannel==='all'?appState.posts:appState.posts.filter(e=>e.channelId===appState.filterChannel);if(document.getElementById('queue-item-count').innerText=t.length,0===t.length)return void(e.innerHTML=`<div class="text-center py-16 glass-vortex rounded-2xl"><i class="fa-solid fa-calendar-check text-4xl text-slate-600 mb-3"></i><p class="text-sm font-bold text-slate-400">No scheduled posts in this queue.</p><button onclick="openComposer()" class="mt-3 text-xs text-purple-400 font-bold hover:underline">Create a new post</button></div>`);e.innerHTML=t.map(e=>{const t=appState.channels.find(t=>t.id===e.channelId)||appState.channels[0],a=new Date(e.scheduledFor).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});return`<div class="glass-vortex p-5 rounded-2xl flex flex-col md:flex-row gap-5 justify-between items-start"><div class="flex gap-4 flex-1"><div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0"><i class="${t.icon} ${t.color} text-lg"></i></div><div class="space-y-2 flex-1"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-white">${t.name}</span><span class="text-xs text-slate-500">${t.handle}</span><span class="text-[10px] font-mono-code bg-purple-500/10 text-purple-300 px-2.5 py-0.5 rounded-md border border-purple-500/20"><i class="fa-solid fa-clock mr-1"></i> ${a}</span><span class="text-[10px] font-mono-code bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20">🔥 Score: ${e.viralityScore}</span></div><p class="text-xs text-slate-200 leading-relaxed font-medium">${e.text}</p>${e.media?`<img src="${e.media}" class="w-36 h-24 object-cover rounded-xl border border-slate-800 mt-2" alt="Preview">`:''}</div></div><button onclick="deletePost('${e.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-red-400 hover:bg-red-500/10 border border-red-500/20 transition"><i class="fa-solid fa-trash-can mr-1"></i> Delete</button></div>`}).join('')}
+function deletePost(e){appState.posts=appState.posts.filter(t=>t.id!==e),renderQueueCards()}
+function renderCalendarGrid(){let e='';for(let t=1;t<=31;t++){const a=appState.posts.filter(e=>new Date(e.scheduledFor).getDate()===t);e+=`<div class="bg-slate-950 border border-slate-800/80 rounded-xl p-2 flex flex-col justify-between overflow-hidden hover:border-slate-700 transition"><span class="font-bold text-[10px] text-slate-500 font-mono-code">${t}</span><div class="space-y-1">${a.map(e=>`<div class="bg-purple-900/40 border border-purple-500/30 rounded p-1 text-[9px] truncate text-purple-200 font-medium">${e.text}</div>`).join('')}</div></div>`}document.getElementById('calendar-grid').innerHTML=e}
+function openComposer(){renderComposerChips(),document.getElementById('composer-modal').classList.remove('hidden')}
+function closeComposer(){document.getElementById('composer-modal').classList.add('hidden'),document.getElementById('composer-input').value='',clearMedia()}
+function renderComposerChips(){document.getElementById('composer-channel-chips').innerHTML=appState.channels.map(e=>{const t=appState.selectedChannelsForComposer.includes(e.id);return`<button onclick="toggleComposerChannel('${e.id}')" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${t?'bg-purple-600/20 border-purple-500 text-purple-300':'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'}"><i class="${e.icon} ${e.color}"></i><span>${e.handle}</span>${t?'<i class="fa-solid fa-check ml-1 text-purple-400"></i>':''}</button>`}).join('')}
+function toggleComposerChannel(e){appState.selectedChannelsForComposer.includes(e)?appState.selectedChannelsForComposer.length>1&&(appState.selectedChannelsForComposer=appState.selectedChannelsForComposer.filter(t=>t!==e)):appState.selectedChannelsForComposer.push(e),renderComposerChips()}
+function setupTextareaListeners(){const e=document.getElementById('composer-input');e.addEventListener('input',()=>{document.getElementById('char-count').innerText=`${e.value.length} / 280 chars`});const t=new Date;t.setDate(t.getDate()+1),t.setHours(18,0,0,0),document.getElementById('composer-schedule-time').value=t.toISOString().slice(0,16)}
+function handleFileUpload(e){const t=e.target.files[0];if(t){const e=new FileReader;e.onload=function(e){appState.attachedMediaUrl=e.target.result,document.getElementById('composer-media-img').src=appState.attachedMediaUrl,document.getElementById('composer-media-box').classList.remove('hidden')},e.readAsDataURL(t)}}
+function clearMedia(){appState.attachedMediaUrl=null,document.getElementById('composer-media-box').classList.add('hidden'),document.getElementById('composer-media-img').src=''}
+function insertRotatedHashtags(){const e=appState.hashtagSets[appState.currentHashtagIndex],t=document.getElementById('composer-input');t.value+=' '+e.tags.join(' '),document.getElementById('char-count').innerText=`${t.value.length} / 280 chars`,appState.currentHashtagIndex=(appState.currentHashtagIndex+1)%appState.hashtagSets.length}
+function runAIOptimizer(e){const t=document.getElementById('composer-input'),a=document.getElementById('ai-status');a.classList.remove('hidden'),setTimeout(()=>{e==='rehook'?t.value=`🎯 "Unbelievable One-Tap Moment!" \n\n${t.value}`:e==='shorts'?t.value=`Insane Headshot Highlight! 🔥 #shorts #gaming #kingninja55`:e==='art'&&(appState.attachedMediaUrl='https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80',document.getElementById('composer-media-img').src=appState.attachedMediaUrl,document.getElementById('composer-media-box').classList.remove('hidden')),a.classList.add('hidden'),document.getElementById('char-count').innerText=`${t.value.length} / 280 chars`},800)}
+function schedulePostSubmit(){const e=document.getElementById('composer-input').value.trim(),t=document.getElementById('composer-schedule-time').value;if(!e)return void alert('Please write a caption or title.');appState.selectedChannelsForComposer.forEach(a=>{appState.posts.unshift({id:'p_'+Date.now(),channelId:a,text:e,media:appState.attachedMediaUrl,scheduledFor:t,viralityScore:(8.5+1.2*Math.random()).toFixed(1)})}),closeComposer(),renderQueueCards()}
+function renderHashtagPresets(){document.getElementById('hashtag-groups-grid').innerHTML=appState.hashtagSets.map(e=>`<div class="glass-vortex p-5 rounded-2xl space-y-3"><h4 class="font-bold text-white text-sm">${e.title}</h4><div class="flex flex-wrap gap-1.5">${e.tags.map(e=>`<span class="text-xs bg-purple-500/10 text-purple-300 border border-purple-500/20 px-2.5 py-1 rounded-lg font-mono-code">${e}</span>`).join('')}</div></div>`).join('')}
+function renderViralIdeas(){document.getElementById('viral-ideas-grid').innerHTML=[{title:"The 'Only 1%' Challenge Hook",text:"Only 1% of gamers can hit this shot without scoping... #shorts"},{title:"Satisfying Audio Hook",text:"Turn your volume UP for this headshot sound! 🎧 #shorts #gaming"}].map(e=>`<div class="glass-vortex p-5 rounded-2xl space-y-3 flex flex-col justify-between"><div><h4 class="font-bold text-white text-sm mb-1">${e.title}</h4><p class="text-xs text-slate-400">${e.text}</p></div><button onclick="useHook('${e.text}')" class="text-xs text-purple-400 font-bold hover:underline self-start">Use in Composer →</button></div>`).join('')}
+function useHook(e){openComposer(),document.getElementById('composer-input').value=e,document.getElementById('char-count').innerText=`${e.value.length} / 280 chars`}
+function renderFullChannels(){document.getElementById('channels-full-grid').innerHTML=appState.channels.map(e=>`<div class="glass-vortex p-5 rounded-2xl space-y-4"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center"><i class="${e.icon} ${e.color} text-xl"></i></div><div><h4 class="font-bold text-white text-sm">${e.name}</h4><p class="text-xs text-slate-400">${e.handle}</p></div></div><div class="text-xs text-slate-400 flex justify-between pt-2 border-t border-slate-800"><span>Subscribers/Followers: <strong class="text-white">${e.followers}</strong></span></div></div>`).join('')}
+function renderViralityChart(){const e=document.getElementById('viralityChart').getContext('2d');new Chart(e,{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{label:'Shorts Audience Retention %',data:[82,88,91,85,94,98,96],borderColor:'#a855f7',backgroundColor:'rgba(168, 85, 247, 0.1)',tension:.4,fill:!0}]},options:{responsive:!0,maintainAspectRatio:!0,plugins:{legend:{display:!1}},scales:{x:{grid:{color:'#1e293b'},ticks:{color:'#64748b'}},y:{grid:{color:'#1e293b'},ticks:{color:'#64748b'}}}}})}
+</script>
+</body>
+</html>
